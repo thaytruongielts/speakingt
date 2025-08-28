@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Speaking Part 2 | Band 7+</title>
+    <style>
+        /* CSS đã chỉnh sửa */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Thay đổi từ center sang flex-start để nội dung không bị đẩy xuống quá thấp */
+            min-height: 100vh;
+        }
+        .container {
+            width: 95%; /* Tăng chiều rộng tổng thể của container */
+            max-width: 1400px; /* Tăng max-width để hai cột có không gian */
+            background-color: #fff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            display: flex; /* Sử dụng flexbox cho container chính */
+            flex-direction: column; /* Đặt hướng mặc định là cột */
+            align-items: center;
+        }
+        h1 {
+            color: #1a73e8;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        h2 {
+            color: #34a853;
+            font-size: 1.8em;
+            margin-top: 25px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        .intro-text {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 30px;
+        }
+        .cue-card {
+            background-color: #e8f0fe;
+            border: 2px solid #1a73e8;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 700px; /* Tăng max-width cho cue card */
+            text-align: left;
+        }
+        .cue-card h3 {
+            color: #1a73e8;
+            margin-top: 0;
+        }
+        .cue-card ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 10px 0 0;
+        }
+        .cue-card li {
+            font-style: italic;
+            margin-bottom: 5px;
+        }
+
+        /* ******************************************* */
+        /* CSS CHÍNH ĐỂ CÁC CỘT SONG SONG */
+        .drag-and-drop-area {
+            display: flex; /* Sử dụng Flexbox để bố trí các cột */
+            justify-content: center; /* Căn giữa các cột */
+            flex-wrap: wrap; /* Cho phép các cột xuống hàng trên màn hình nhỏ */
+            gap: 30px; /* Khoảng cách giữa các cột */
+            width: 100%; /* Đảm bảo khu vực kéo thả chiếm toàn bộ chiều rộng */
+            margin-top: 30px;
+        }
+
+        .sentence-cards, .mind-map {
+            flex-basis: 45%; /* Mỗi cột chiếm 45% chiều rộng, chừa 10% cho gap */
+            min-width: 350px; /* Chiều rộng tối thiểu để không bị quá hẹp */
+            min-height: 500px; /* Tăng chiều cao tối thiểu để có không gian cho các thẻ */
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08); /* Thêm đổ bóng nhẹ */
+        }
+        .sentence-cards {
+            background-color: #fce8e6;
+            border: 2px dashed #ea4335;
+        }
+        .mind-map {
+            background-color: #e6f4ea;
+            border: 2px dashed #34a853;
+        }
+        /* ******************************************* */
+
+        .sentence-card {
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+            cursor: grab;
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            text-align: left;
+        }
+        .sentence-card:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+        .sentence-card:active {
+            cursor: grabbing;
+        }
+        .drop-zone {
+            background-color: #f9f9f9;
+            border: 1px dashed #bbb;
+            border-radius: 8px;
+            min-height: 80px; /* Tăng chiều cao tối thiểu của drop zone */
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            color: #999;
+            font-style: italic;
+            text-align: center;
+            flex-direction: column; /* Đảm bảo thẻ thả vào được căn giữa */
+        }
+        .drop-zone.hover {
+            background-color: #eef;
+            border-color: #1a73e8;
+        }
+        /* Style cho thẻ khi nó đã được thả vào drop zone */
+        .drop-zone .sentence-card {
+            width: 100%; /* Chiếm toàn bộ chiều rộng của drop zone */
+            margin: 0; /* Bỏ margin để vừa vặn */
+            box-shadow: none; /* Bỏ đổ bóng để trông gọn hơn */
+            border: none; /* Bỏ border để trông liền mạch */
+            background-color: transparent; /* Nền trong suốt */
+            cursor: default; /* Không còn kéo được khi đã thả vào */
+        }
+        .drop-zone .sentence-card:hover {
+            transform: none; /* Bỏ hiệu ứng hover */
+            box-shadow: none;
+        }
+        .placeholder {
+            font-size: 0.9em;
+            color: #888;
+        }
+        .check-button {
+            background-color: #4285f4;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.2em;
+            cursor: pointer;
+            margin-top: 30px; /* Tăng margin-top */
+            transition: background-color 0.3s ease;
+        }
+        .check-button:hover {
+            background-color: #357ae8;
+        }
+        .feedback {
+            margin-top: 20px;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+        .feedback.correct {
+            color: #34a853;
+        }
+        .feedback.incorrect {
+            color: #ea4335;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .drag-and-drop-area {
+                flex-direction: column; /* Chuyển sang bố cục cột trên màn hình nhỏ hơn */
+                align-items: center; /* Căn giữa các cột */
+            }
+            .sentence-cards, .mind-map {
+                flex-basis: 90%; /* Mỗi cột chiếm gần hết chiều rộng */
+                margin-bottom: 20px; /* Thêm khoảng cách giữa các cột khi ở chế độ cột */
+                min-height: 350px;
+            }
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Luyện Tập IELTS Speaking Part 2</h1>
+    <p class="intro-text">Kéo và thả các thẻ câu dưới đây để sắp xếp thành một bài nói Part 2 hoàn chỉnh, sử dụng các thì ngữ pháp phù hợp để đạt Band 7+.</p>
+
+    <div class="cue-card">
+        <h3>Cue Card: Describe a piece of clothing you wear on special occasions.</h3>
+        <ul>
+            <li>You should say:</li>
+            <li>what it is and when you got it</li>
+            <li>what it looks like</li>
+            <li>when you wear it</li>
+            <li>and explain why it is special to you.</li>
+        </ul>
+    </div>
+
+    <div class="drag-and-drop-area">
+        <div class="sentence-cards">
+            <h2>Các thẻ câu</h2>
+            <div class="sentence-card" draggable="true" data-correct-id="s3">The top is a sleeveless, off-white blouse with delicate lace patterns, and the skirt is long and flowing, with some embroidery at the hem.</div>
+            <div class="sentence-card" draggable="true" data-correct-id="s5">I have been wearing this outfit for every significant family event, from my cousin’s wedding to my graduation ceremony, because it represents a time of great happiness and achievement for me.</div>
+            <div class="sentence-card" draggable="true" data-correct-id="s2">I got it about five years ago for my 21st birthday.</div>
+            <div class="sentence-card" draggable="true" data-correct-id="s1">I'm going to talk about a two-piece outfit that I absolutely love, consisting of a lace top and a silk skirt.</div>
+            <div class="sentence-card" draggable="true" data-correct-id="s4">It looks timeless and elegant, which makes it perfect for formal gatherings.</div>
+        </div>
+
+        <div class="mind-map">
+            <h2>Bài nói của tôi</h2>
+            <div class="drop-zone" data-correct-id="s1">
+                <span class="placeholder">Giới thiệu chủ đề (dùng thì Hiện tại)</span>
+            </div>
+            <div class="drop-zone" data-correct-id="s2">
+                <span class="placeholder">Nói về thời điểm có món đồ (dùng thì Quá khứ)</span>
+            </div>
+            <div class="drop-zone" data-correct-id="s3">
+                <span class="placeholder">Miêu tả món đồ (dùng thì Hiện tại)</span>
+            </div>
+            <div class="drop-zone" data-correct-id="s4">
+                <span class="placeholder">Miêu tả thêm về món đồ (dùng thì Hiện tại)</span>
+            </div>
+            <div class="drop-zone" data-correct-id="s5">
+                <span class="placeholder">Giải thích tại sao đặc biệt và sử dụng khi nào (dùng thì Hiện tại hoàn thành)</span>
+            </div>
+        </div>
+    </div>
+
+    <button class="check-button" onclick="checkAnswer()">Kiểm tra</button>
+    <p class="feedback" id="feedback"></p>
+
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', (event) => {
+        const draggables = document.querySelectorAll('.sentence-card');
+        const dropZones = document.querySelectorAll('.drop-zone');
+        const sentenceCardsContainer = document.querySelector('.sentence-cards');
+
+        draggables.forEach(card => {
+            card.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('text/plain', e.target.dataset.correctId);
+                e.target.classList.add('dragging');
+            });
+
+            card.addEventListener('dragend', (e) => {
+                e.target.classList.remove('dragging');
+            });
+        });
+
+        dropZones.forEach(zone => {
+            zone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                zone.classList.add('hover');
+            });
+
+            zone.addEventListener('dragleave', (e) => {
+                zone.classList.remove('hover');
+            });
+
+            zone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                zone.classList.remove('hover');
+                const correctId = e.dataTransfer.getData('text/plain');
+                const droppedCard = document.querySelector(`.sentence-card[data-correct-id="${correctId}"]`);
+
+                if (droppedCard) {
+                    // Nếu drop zone này đã có thẻ, đưa thẻ cũ về lại sentence-cards container
+                    const existingCardInZone = zone.querySelector('.sentence-card');
+                    if (existingCardInZone) {
+                        sentenceCardsContainer.appendChild(existingCardInZone);
+                        existingCardInZone.classList.remove('in-drop-zone'); // Xóa class nếu có
+                        existingCardInZone.style.width = ''; // Reset width
+                        existingCardInZone.style.margin = ''; // Reset margin
+                        existingCardInZone.style.boxShadow = ''; // Reset shadow
+                        existingCardInZone.style.border = ''; // Reset border
+                        existingCardInZone.style.backgroundColor = ''; // Reset background
+                        existingCardInZone.style.cursor = 'grab'; // Đặt lại cursor
+                    }
+                    
+                    // Xóa placeholder nếu có
+                    const placeholder = zone.querySelector('.placeholder');
+                    if (placeholder) {
+                        placeholder.remove();
+                    }
+
+                    // Thêm thẻ mới vào drop zone
+                    zone.appendChild(droppedCard);
+                    droppedCard.classList.add('in-drop-zone'); // Thêm class để dễ style
+                    // Điều chỉnh style của thẻ khi đã vào drop zone
+                    droppedCard.style.width = 'calc(100% - 20px)'; /* Chiếm gần hết chiều rộng của drop zone */
+                    droppedCard.style.margin = '10px auto'; /* Căn giữa */
+                    droppedCard.style.boxShadow = 'none';
+                    droppedCard.style.border = 'none';
+                    droppedCard.style.backgroundColor = 'transparent';
+                    droppedCard.style.cursor = 'default';
+                }
+            });
+        });
+    });
+
+    function checkAnswer() {
+        let allCorrect = true;
+        const feedbackEl = document.getElementById('feedback');
+        const dropZones = document.querySelectorAll('.mind-map .drop-zone');
+        
+        dropZones.forEach(zone => {
+            const droppedCard = zone.querySelector('.sentence-card');
+            if (!droppedCard || droppedCard.dataset.correctId !== zone.dataset.correctId) {
+                allCorrect = false;
+            }
+        });
+
+        if (allCorrect) {
+            feedbackEl.textContent = 'Tuyệt vời! Bạn đã sắp xếp đúng thứ tự cho một bài nói Band 7+!';
+            feedbackEl.className = 'feedback correct';
+        } else {
+            feedbackEl.textContent = 'Chưa chính xác. Hãy sắp xếp lại các câu để câu chuyện mạch lạc hơn nhé!';
+            feedbackEl.className = 'feedback incorrect';
+        }
+    }
+</script>
+
+</body>
+</html>
